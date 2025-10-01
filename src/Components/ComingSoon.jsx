@@ -111,12 +111,7 @@ const ComingSoon = () => {
       {/* Owl + Whispers */}
       <div className="relative w-full flex justify-center mb-10 z-20">
         <div className="relative inline-block">
-          <img
-            src={owl}
-            alt="Whisper owl animation"
-            className="w-[90vw] sm:w-[70vw] md:w-[50vw] lg:w-[40vw] xl:w-[35vw] h-auto object-contain z-20"
-          />
-
+        <img src={owl} alt="Whisper owl animation" className=" w-[92vw] sm:w-[70vw] md:w-[50vw] lg:w-[42vw] xl:w-[clamp(720px,38vw,960px)] /* big screens: ensure MIN 720px, cap ~960px */ 2xl:w-[clamp(820px,34vw,1120px)]/* ultra-wide: even larger but sensible */ h-auto object-contain " />
           {/* Whispers anchored to owl */}
           {messages.map((m) => (
             <div
