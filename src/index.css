@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+html, body, #root { 
+  height: 100%; 
+}
+html, body { 
+  overflow: hidden; /* no scrollbars */ 
+}
+
+/* ========== Animations ========== */
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  0% { opacity: 0 }
+  100% { opacity: 1 }
+}
+@keyframes floatY {
+  0%   { transform: translateY(0) }
+  50%  { transform: translateY(-8px) }
+  100% { transform: translateY(0) }
+}
+@keyframes glowPulse {
+  0%,100% { text-shadow: 0 0 0 rgba(255,255,255,0.0) }
+  50%     { text-shadow: 0 0 14px rgba(255,255,255,0.35) }
+}
+@keyframes shimmerLine {
+  0%   { background-position: 0% 50% }
+  100% { background-position: 100% 50% }
+}
+
+/* Utility classes */
+.fade-in-up    { animation: fadeInUp .8s ease-out both; }
+.fade-in       { animation: fadeIn .8s ease-out both; }
+.fade-in-delay { animation: fadeIn 1s .2s ease-out both; }
+.float-y       { animation: floatY 3.5s ease-in-out infinite; }
+.glow-pulse    { animation: glowPulse 2.4s ease-in-out infinite; }
+
+/* Shimmer underline */
+.shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(240,72,85,0.15),
+    #f04855,
+    rgba(255,255,255,0.85),
+    #f04855,
+    rgba(240,72,85,0.15)
+  );
+  background-size: 200% 100%;
+  animation: shimmerLine 2.2s linear infinite;
+  border-radius: 9999px;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .fade-in-up, .fade-in, .fade-in-delay, .float-y, .glow-pulse, .shimmer {
+    animation: none !important;
+  }
+}
+
+/* Spotlight effect */
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    900px 450px at var(--spot-x,50%) var(--spot-y,20%),
+    rgba(255,255,255,0.08),
+    transparent 60%
+  );
+  transition: background-position .15s ease-out;
+}
+
+/* Parallax helper */
+.parallax {
+  transform: translate3d(
+    calc(var(--parallax-x, 0) * 14px),
+    calc(var(--parallax-y, 0) * 10px), 
+    0
+  );
+  transition: transform .1s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  .spotlight::before { background: none !important; }
+  .parallax { transform: none !important; transition: none !important; }
+}
+
+/* Whisper pop animation */
+@keyframes fadePop {
+  0%   { opacity: 0; transform: translateY(6px) scale(0.95); }
+  15%  { opacity: 1; transform: translateY(0) scale(1); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translateY(-6px) scale(0.95); }
+}
+
+/* ✅ Use this in JSX as className="fade-pop" */
+.fade-pop {
+  animation: fadePop 2.8s ease forwards;
+}
+
+@keyframes fadePopLeft {
+  0%   { opacity: 0; transform: translate(12px,6px) scale(0.95); }
+  15%  { opacity: 1; transform: translate(0,0) scale(1); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(-20px,-6px) scale(0.95); }
+}
+
+@keyframes fadePopRight {
+  0%   { opacity: 0; transform: translate(-12px,6px) scale(0.95); }
+  15%  { opacity: 1; transform: translate(0,0) scale(1); }
+  85%  { opacity: 1; }
+  100% { opacity: 0; transform: translate(20px,-6px) scale(0.95); }
+}
+
+.fade-pop-left {
+  animation: fadePopLeft 2.8s ease forwards;
+}
+
+.fade-pop-right {
+  animation: fadePopRight 2.8s ease forwards;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    900px 450px at var(--spot-x,50%) var(--spot-y,20%),
+    rgba(255,255,255,0.08),
+    transparent 60%
+  );
+  transition: background-position .15s ease-out;
+  z-index: 0; /* 🔑 keep it at the very back */
+}
